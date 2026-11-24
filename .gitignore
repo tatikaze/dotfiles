@@ -4,3 +4,20 @@ node_modules
 
 # chezmoi temporary files
 .chezmoi.*.tmp
+
+# Claude Code のスキル (claude/skills、~/.claude/skills のリンク先)。
+# このリポジトリは公開なので、中身を読んで公開してよいと確認したスキルだけを追跡する。
+# 新しいスキルを共有するときは、下に `!claude/skills/<name>/` を足す。
+# 追跡していないもの: synced (Claude 側が同期する領域)、ssh-ops / local-db / review-request-issues (業務の固有名を含む)
+claude/skills/*
+!claude/skills/agent-orchestration/
+!claude/skills/app-test/
+!claude/skills/autonomous-task-pr/
+!claude/skills/codex-review/
+!claude/skills/frontend-design/
+!claude/skills/japanese-tech-writing/
+!claude/skills/pr/
+!claude/skills/pr-review-reaction/
+!claude/skills/session-triage/
+!claude/skills/ui-fix/
+__pycache__/
