@@ -9,6 +9,7 @@ macOS環境のdotfiles管理リポジトリ（chezmoi使用）
 - **Wezterm**: GPU加速ターミナルエミュレータ（レンダリング層。ワークスペース/タブ/ペインはherdrが担当）
 - **herdr**: ターミナルマルチプレクサ（ワークスペース/タブ/ペイン/セッション管理・キーバインド）
 - **tmux**: ターミナルマルチプレクサ（レガシー）
+- **Claude Code のスキル**: `claude/skills/`（`~/.claude/skills` からリンクで参照）
 - その他: `.editorconfig`など
 
 ## 🚀 セットアップ
@@ -82,6 +83,22 @@ exit
 # 最新の設定を取得して適用
 chezmoi update
 ```
+
+## Claude Code のスキル
+
+スキルの実体は `claude/skills/` にあり、`~/.claude/skills` はそこへのシンボリックリンクになる（`dot_claude/symlink_skills.tmpl`）。
+スキルは Claude Code が `~/.claude/skills/` を直接書き換えるので、コピーではなくリンクにしている。編集はそのままこのリポジトリの差分になり、`chezmoi re-add` は要らない。
+
+```bash
+# 新しいマシンで（~/.claude/skills が既にある場合は先に退避する）
+chezmoi apply ~/.claude/skills
+
+# スキルを直したあと
+cd "$(chezmoi source-path)" && git status claude/
+```
+
+このリポジトリは公開なので、`.gitignore` で `claude/skills/*` を無視し、公開してよいと確認したスキルだけを個別に追跡している。
+新しく作ったスキルは `git status` に出ない。共有するときは、中身に業務の固有名や接続先がないことを確かめてから `.gitignore` に `!claude/skills/<name>/` を足す。
 
 ## 📁 ディレクトリ構造
 

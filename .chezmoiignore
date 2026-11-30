@@ -7,9 +7,10 @@ docs/
 .gitignore
 .git/
 .github/
-.claude/
 .serena/
 legacy/
+# Claude Code のスキルの実体。~/.claude/skills からリンクで参照する (dot_claude/symlink_skills.tmpl)
+claude/
 
 # macOS system files
 .DS_Store
